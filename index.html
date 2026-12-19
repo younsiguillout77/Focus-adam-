@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Focus Adam — Bizarre Study</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b0f1d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --bg: #0b0f1d;
+      --bg-2: #12182d;
+      --card: #18203a;
+      --card-2: #202a4b;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #facc15;
+      --purple: #8b5cf6;
+      --purple-dark: #5b21b6;
+      --emerald: #10b981;
+      --indigo: #6366f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    /* Header Stand */
+    .stand-header {
+      background: linear-gradient(135deg, rgba(91,33,182,0.35), rgba(24,32,58,0.95));
+      border: 1px solid rgba(139,92,246,0.35);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    }
+
+    .stand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple), #4338ca);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(139,92,246,0.45);
+    }
+
+    .stand-info { flex: 1; min-width: 0; }
+    .stand-title { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 6px; }
+    .stand-sub { font-size: 12px; color: #cbd5e1; margin-top: 1px; }
+
+    .xp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .xp-pill {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--gold);
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hearts { color: var(--emerald); letter-spacing: 2px; font-size: 14px; }
+
+    .xp-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Sections */
+    .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: rgba(24, 32, 58, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(139,92,246,0.22);
+      color: #ddd6fe;
+      border: 1px solid rgba(139,92,246,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge.ds { background: rgba(250,204,21,0.16); color: var(--gold); border-color: rgba(250,204,21,0.35); }
+    .badge.cours { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .badge.meta { background: rgba(148,163,184,0.14); color: #e2e8f0; border-color: rgba(148,163,184,0.25); text-transform: none; }
+
+    .now-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.28;
+      margin: 12px 0 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+    .note-box {
+      background: rgba(11, 15, 29, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.48;
+      color: #e2e8f0;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #a5b4fc;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-done { background: var(--emerald); color: #052e16; box-shadow: 0 6px 18px rgba(16,185,129,0.28); }
+    .btn-secondary { background: rgba(148,163,184,0.16); color: var(--text); border: 1px solid var(--border); }
+    .btn-rescue { background: rgba(91,33,182,0.5); color: #f5f3ff; border: 1px solid rgba(139,92,246,0.55); }
+    .btn-gold { background: var(--gold); color: #1e1b4b; }
+    .btn-danger { background: rgba(244,63,94,0.14); color: #fda4af; border: 1px solid rgba(244,63,94,0.3); }
+    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; width: auto; }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-size: 46px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 2px;
+      margin: 10px 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+    .timer-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .timer-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--gold));
+      width: 100%;
+      transition: width 0.4s linear;
+    }
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      background: rgba(148,163,184,0.12);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: rgba(139,92,246,0.35);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    /* Forms */
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 11px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--purple); }
+
+    /* Task / Course list */
+    .item {
+      background: rgba(11,15,29,0.52);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .item.done { opacity: 0.55; }
+    .item-head { display: flex; align-items: flex-start; gap: 10px; }
+    .check {
+      width: 24px; height: 24px; border-radius: 8px;
+      border: 2px solid var(--purple); background: transparent;
+      color: #052e16; font-weight: 900; cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .check.checked { background: var(--emerald); border-color: var(--emerald); }
+    .item-title { font-size: 15px; font-weight: 700; line-height: 1.35; }
+    .item.done .item-title { text-decoration: line-through; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .filter-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+    }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(148,163,184,0.12); border: 1px solid var(--border); color: #cbd5e1;
+      white-space: nowrap; cursor: pointer;
+    }
+    .chip.active { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+    /* Rewards */
+    .reward {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(11,15,29,0.52); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
+    }
+    .reward.unlocked { border-color: rgba(250,204,21,0.5); background: rgba(250,204,21,0.08); }
+
+    /* Bottom Nav */
+    .nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(11, 15, 29, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .nav button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .nav button .ico { font-size: 18px; }
+    .nav button.active {
+      color: var(--gold);
+      background: rgba(139,92,246,0.18);
+    }
+
+    /* Toast / JoJo overlay */
+    .toast {
+      position: fixed;
+      top: 16px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #4c1d95, #1e1b4b);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 15px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 90;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      display: none;
+      white-space: nowrap;
+    }
+    .preview-img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+    .section-title { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">ORA! +30 XP</div>
+
+  <div class="app">
+    <!-- Stand Header -->
+    <header class="stand-header">
+      <div class="stand-icon">★</div>
+      <div class="stand-info">
+        <div class="stand-title">Focus Adam <span style="color:var(--gold);font-size:12px;">• Bizarre Study</span></div>
+        <div class="stand-sub" id="standRankText">Star Study • Apprenti du Stand</div>
+        <div class="xp-row">
+          <span class="xp-pill" id="xpDisplay">⚡ 0 XP</span>
+          <span class="hearts" id="heartsDisplay" title="Points de Résolution (ne baissent jamais)">♥♥♥♥♥</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xpBarFill" style="width:0%"></div></div>
+      </div>
+    </header>
+
+    <!-- TAB: MAINTENANT -->
+    <section id="tab-now" class="tab-pane active">
+      <div class="card" id="nowCard"></div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="section-title" style="margin:0;">⏱ Minuteur Focus</div>
+          <span class="badge meta">+10 XP / bloc</span>
+        </div>
+        <div class="timer-display" id="timerDisplay">20:00</div>
+        <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+        <div class="preset-row">
+          <button class="preset-btn" onclick="setTimerPreset(15, this)">15 min</button>
+          <button class="preset-btn active" onclick="setTimerPreset(20, this)">20 min</button>
+          <button class="preset-btn" onclick="setTimerPreset(25, this)">25 min</button>
+          <button class="preset-btn" onclick="setTimerPreset(5, this)">Pause 5</button>
+        </div>
+        <div class="btn-grid">
+          <button class="btn btn-gold" id="timerToggleBtn" onclick="toggleTimer()">▶ Lancer</button>
+          <button class="btn btn-secondary" onclick="resetTimer()">↺ Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: CHECK-LIST -->
+    <section id="tab-list" class="tab-pane">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="section-title" style="margin:0;">✅ Check-list des missions</div>
+          <button class="btn btn-danger btn-sm" onclick="clearDoneTasks()">Nettoyer faits</button>
+        </div>
+        <div id="taskListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB: COURS -->
+    <section id="tab-courses" class="tab-pane">
+      <div class="card">
+        <div class="section-title">📚 Ajouter une fiche de cours / exercice</div>
+        <label>Titre</label>
+        <input id="courseTitle" placeholder="Ex : Bilan SVT Chapitre 7" />
+        <label>Matière</label>
+        <select id="courseSubject">
+          <option>Français</option>
+          <option>Allemand LVB</option>
+          <option>SVT</option>
+          <option>Maths</option>
+          <option>Anglais</option>
+          <option>Histoire-Géo</option>
+          <option>Physique-Chimie</option>
+          <option>SES</option>
+          <option>Autre</option>
+        </select>
+        <label>Contenu / Résumé / Mots-clés</label>
+        <textarea id="courseBody" placeholder="Écris ou colle l'essentiel du cours ici..."></textarea>
+        <label>Lien utile (optionnel)</label>
+        <input id="courseLink" placeholder="https://..." />
+        <label>Photo de cahier ou image (optionnel)</label>
+        <input type="file" id="courseFile" accept="image/*" />
+        <button class="btn btn-done" style="margin-top:12px;" onclick="addCourse()">+ Enregistrer la fiche</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Mes fiches sauvegardées</div>
+        <div class="filter-row" id="courseFilters"></div>
+        <div id="courseListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB: STAND & XP -->
+    <section id="tab-stand" class="tab-pane">
+      <div class="card">
+        <div class="section-title">⭐ Rangs & Récompenses du Stand</div>
+        <p class="muted" style="margin-bottom:12px;">Chaque mission terminée et chaque bloc de minuteur te fait gagner de l'XP. Le mode secours ne retire jamais de Points de Résolution.</p>
+        <div id="rewardsContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB: IMPORTER -->
+    <section id="tab-import" class="tab-pane">
+      <div class="card">
+        <div class="section-title">📥 Importer depuis Pronote</div>
+        <p class="muted" style="margin-bottom:8px;">Colle un devoir par ligne au format <b>Matière : Devoir</b>. Chaque ligne deviendra une mission.</p>
+        <textarea id="pronoteInput" placeholder="Français : Lire Candide (1 chapitre)&#10;Allemand LVB : Faire l'exercice sur les préverbes"></textarea>
+        <button class="btn btn-gold" style="margin-top:10px;" onclick="importPronote()">Ajouter à la check-list</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">➕ Ajouter une mission détaillée</div>
+        <label>Titre de la mission</label>
+        <input id="newTaskTitle" placeholder="Ex : Faire l'exercice 2 sur les préverbes" />
+        <label>Matière</label>
+        <input id="newTaskSubject" placeholder="Ex : Allemand LVB" />
+        <label>Type</label>
+        <select id="newTaskType">
+          <option value="Devoir">Devoir</option>
+          <option value="Exercice">Exercice</option>
+          <option value="DS / Contrôle">DS / Contrôle</option>
+          <option value="Cours à revoir">Cours à revoir</option>
+        </select>
+        <label>Durée estimée (min)</label>
+        <input id="newTaskDuration" type="number" value="20" min="5" max="90" />
+        <label>Consigne / Notes</label>
+        <textarea id="newTaskNote" placeholder="Détails, page du manuel, échéance..."></textarea>
+        <label>Lien (optionnel)</label>
+        <input id="newTaskLink" placeholder="https://..." />
+        <button class="btn btn-done" style="margin-top:12px;" onclick="addManualTask()">Ajouter cette mission</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="nav">
+    <button class="active" onclick="switchTab('now', this)"><span class="ico">🎯</span>Maintenant</button>
+    <button onclick="switchTab('list', this)"><span class="ico">✅</span>Check-list</button>
+    <button onclick="switchTab('courses', this)"><span class="ico">📚</span>Cours</button>
+    <button onclick="switchTab('stand', this)"><span class="ico">⭐</span>Stand & XP</button>
+    <button onclick="switchTab('import', this)"><span class="ico">📥</span>Importer</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'focus_adam_bizarre_v1';
+
+    const RANKS = [
+      { min: 0, name: 'Apprenti du Stand' },
+      { min: 100, name: 'Porteur de Flèche' },
+      { min: 250, name: 'Maître de Star Study' },
+      { min: 450, name: 'Requiem de Concentration' },
+      { min: 700, name: 'Légende de Morioh' }
+    ];
+
+    const REWARDS = [
+      { xp: 50, title: 'Badge Étoile de Joestar', desc: 'Débloqué après tes premières missions.' },
+      { xp: 150, title: 'Citation : "Yare Yare Daze..."', desc: 'Tu gères tes devoirs sans paniquer.' },
+      { xp: 300, title: 'Pause Bonus (15 min)', desc: 'Récompense perso à négocier / valider !' },
+      { xp: 500, title: 'Éveil : Star Study Requiem', desc: 'Niveau maximum de focus atteint.' }
+    ];
+
+    const defaultState = {
+      xp: 0,
+      hearts: 5,
+      activeTaskId: 't1',
+      courseFilter: 'Toutes',
+      tasks: [
+        {
+          id: 't1',
+          subject: 'Allemand LVB',
+          type: 'Exercice',
+          title: 'Télécharger exercices sur les préverbes.docx et faire le travail',
+          duration: 20,
+          note: 'Pour mardi 5 janv. — Fais un premier bloc concentré sans distraction.',
+          link: '',
+          done: false
+        },
+        {
+          id: 't2',
+          subject: 'Français',
+          type: 'DS / Contrôle',
+          title: "Lire Candide ou l'optimisme (sans livre ni notes le jour du DS)",
+          duration: 20,
+          note: 'DS lundi 4 janv. de 15h35 à 17h35 — Salle A214. Découpe en blocs de lecture de 20 min.',
+          link: '',
+          done: false
+        },
+        {
+          id: 't3',
+          subject: 'SVT',
+          type: 'Devoir',
+          title: 'Chapitre 7 activité 1 + bilan I.A/ et mots clés',
+          duration: 20,
+          note: 'Pour mercredi 6 janv. — Mots clés : cycle évolutif, mode de transmission, prophylaxie, réservoir de pathogènes, vecteur. Compléter le plan de travail + 1 activité facultative.',
+          link: '',
+          done: false
+        }
+      ],
+      courses: [
+        {
+          id: 'c1',
+          subject: 'SVT',
+          title: 'Mots-clés Chapitre 7 (I.A/)',
+          body: '• Cycle évolutif
+• Mode de transmission
+• Prophylaxie
+• Réservoir de pathogènes
+• Vecteur',
+          link: '',
+          image: ''
+        }
+      ]
+    };
+
+    let state = loadState();
+    let timerSeconds = 20 * 60;
+    let timerTotal = 20 * 60;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return structuredClone(defaultState);
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(523.25, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.25);
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    function getRank(xp) {
+      let current = RANKS[0];
+      let next = RANKS[1] || null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].min) {
+          current = RANKS[i];
+          next = RANKS[i + 1] || null;
+        }
+      }
+      return { current, next };
+    }
+
+    function renderHeader() {
+      const { current, next } = getRank(state.xp);
+      document.getElementById('standRankText').textContent = `Star Study • ${current.name}`;
+      document.getElementById('xpDisplay').textContent = `⚡ ${state.xp} XP`;
+      document.getElementById('heartsDisplay').textContent = '♥'.repeat(state.hearts);
+      const pct = next ? Math.min(100, Math.round(((state.xp - current.min) / (next.min - current.min)) * 100)) : 100;
+      document.getElementById('xpBarFill').style.width = `${pct}%`;
+    }
+
+    function getActiveTask() {
+      let t = state.tasks.find(x => x.id === state.activeTaskId && !x.done);
+      if (!t) t = state.tasks.find(x => !x.done);
+      if (t) state.activeTaskId = t.id;
+      return t || null;
+    }
+
+    function renderNow() {
+      const box = document.getElementById('nowCard');
+      const t = getActiveTask();
+      if (!t) {
+        box.innerHTML = `
+          <span class="badge ds">TO BE CONTINUED...</span>
+          <div class="now-title">Toutes les missions sont terminées !</div>
+          <p class="muted">Ajoute de nouveaux devoirs dans l'onglet <b>Importer</b> ou révise une fiche dans <b>Cours</b>.</p>
+        `;
+        return;
+      }
+      const badgeClass = t.type === 'DS / Contrôle' ? 'ds' : (t.type === 'Cours à revoir' ? 'cours' : '');
+      const xpGain = t.type === 'DS / Contrôle' ? 50 : (t.type === 'Exercice' ? 30 : 25);
+      box.innerHTML = `
+        <span class="badge ${badgeClass}">${escapeHtml(t.type)}</span>
+        <div class="now-title">${escapeHtml(t.title)}</div>
+        <div class="meta-row">
+          <span class="badge meta">${escapeHtml(t.subject)}</span>
+          <span class="badge meta">~${t.duration || 20} min</span>
+        </div>
+        ${t.note ? `<div class="note-box">${escapeHtml(t.note)}</div>` : ''}
+        ${t.link ? `<a class="link-btn" href="${escapeAttr(t.link)}" target="_blank" rel="noopener">🔗 Ouvrir le lien associé</a>` : ''}
+        <button class="btn btn-done" onclick="completeTask('${t.id}', ${xpGain})">✓ C'est fait ! (+${xpGain} XP)</button>
+        <div class="btn-grid">
+          <button class="btn btn-secondary" onclick="skipTask('${t.id}')">Passer / Plus tard</button>
+          <button class="btn btn-rescue" onclick="rescueMode()">Mode secours</button>
+        </div>
+      `;
+    }
+
+    function completeTask(id, xpGain = 25) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t || t.done) return;
+      t.done = true;
+      state.xp += xpGain;
+      saveState();
+      playChime();
+      showToast(`ORA! +${xpGain} XP`);
+      renderAll();
+    }
+
+    function skipTask(id) {
+      const pending = state.tasks.filter(x => !x.done);
+      if (pending.length <= 1) {
+        showToast('Yare Yare... une seule mission restante');
+        return;
+      }
+      const idx = pending.findIndex(x => x.id === id);
+      const next = pending[(idx + 1) % pending.length];
+      state.activeTaskId = next.id;
+      saveState();
+      renderNow();
+    }
+
+    function rescueMode() {
+      showToast('To Be Continued... 0 cœur perdu !');
+    }
+
+    function renderTaskList() {
+      const container = document.getElementById('taskListContainer');
+      if (!state.tasks.length) {
+        container.innerHTML = `<p class="muted">Aucune mission pour le moment.</p>`;
+        return;
+      }
+      container.innerHTML = state.tasks.map(t => `
+        <div class="item ${t.done ? 'done' : ''}">
+          <div class="item-head">
+            <button class="check ${t.done ? 'checked' : ''}" onclick="toggleTaskDone('${t.id}')">${t.done ? '✓' : ''}</button>
+            <div style="flex:1;min-width:0;">
+              <div class="item-title">${escapeHtml(t.title)}</div>
+              <div class="meta-row" style="margin-top:6px;margin-bottom:0;">
+                <span class="badge meta">${escapeHtml(t.subject)}</span>
+                <span class="badge meta">${escapeHtml(t.type)}</span>
+                <span class="badge meta">~${t.duration || 20} min</span>
+              </div>
+              ${t.note ? `<div class="muted" style="margin-top:6px;white-space:pre-wrap;">${escapeHtml(t.note)}</div>` : ''}
+            </div>
+          </div>
+          <div class="item-actions">
+            ${!t.done ? `<button class="btn btn-secondary btn-sm" onclick="focusTask('${t.id}')">🎯 Mettre en Maintenant</button>` : ''}
+            <button class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}')">Supprimer</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleTaskDone(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      if (t.done) {
+        state.xp += 20;
+        showToast('ORA! +20 XP');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function focusTask(id) {
+      state.activeTaskId = id;
+      saveState();
+      switchTab('now', document.querySelectorAll('.nav button')[0]);
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function clearDoneTasks() {
+      state.tasks = state.tasks.filter(x => !x.done);
+      saveState();
+      renderAll();
+      showToast('Missions terminées nettoyées');
+    }
+
+    function renderCourses() {
+      const subjects = ['Toutes', ...new Set(state.courses.map(c => c.subject))];
+      document.getElementById('courseFilters').innerHTML = subjects.map(s => `
+        <button class="chip ${state.courseFilter === s ? 'active' : ''}" onclick="setCourseFilter('${escapeAttr(s)}')">${escapeHtml(s)}</button>
+      `).join('');
+
+      const list = state.courseFilter === 'Toutes'
+        ? state.courses
+        : state.courses.filter(c => c.subject === state.courseFilter);
+
+      const container = document.getElementById('courseListContainer');
+      if (!list.length) {
+        container.innerHTML = `<p class="muted">Aucune fiche dans cette catégorie.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(c => `
+        <div class="item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <span class="badge cours">${escapeHtml(c.subject)}</span>
+            <button class="btn btn-danger btn-sm" onclick="deleteCourse('${c.id}')">Suppr.</button>
+          </div>
+          <div class="item-title" style="margin-bottom:6px;">${escapeHtml(c.title)}</div>
+          ${c.body ? `<div class="note-box" style="margin-bottom:8px;">${escapeHtml(c.body)}</div>` : ''}
+          ${c.link ? `<a class="link-btn" href="${escapeAttr(c.link)}" target="_blank" rel="noopener">🔗 Ouvrir le lien</a>` : ''}
+          ${c.image ? `<img class="preview-img" src="${c.image}" alt="Photo de cours" />` : ''}
+          <div class="item-actions">
+            <button class="btn btn-secondary btn-sm" onclick="sendCourseToTasks('${c.id}')">→ Envoyer en mission</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setCourseFilter(s) {
+      state.courseFilter = s;
+      renderCourses();
+    }
+
+    function addCourse() {
+      const title = document.getElementById('courseTitle').value.trim();
+      const subject = document.getElementById('courseSubject').value;
+      const body = document.getElementById('courseBody').value.trim();
+      const link = document.getElementById('courseLink').value.trim();
+      const fileInput = document.getElementById('courseFile');
+      if (!title) { showToast('Ajoute un titre'); return; }
+
+      const finalize = (imageData) => {
+        state.courses.unshift({
+          id: 'c' + Date.now(),
+          title, subject, body, link, image: imageData || ''
+        });
+        saveState();
+        document.getElementById('courseTitle').value = '';
+        document.getElementById('courseBody').value = '';
+        document.getElementById('courseLink').value = '';
+        fileInput.value = '';
+        renderCourses();
+        showToast('Fiche sauvegardée !');
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => finalize(e.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finalize('');
+      }
+    }
+
+    function deleteCourse(id) {
+      state.courses = state.courses.filter(c => c.id !== id);
+      saveState();
+      renderCourses();
+    }
+
+    function sendCourseToTasks(id) {
+      const c = state.courses.find(x => x.id === id);
+      if (!c) return;
+      state.tasks.unshift({
+        id: 't' + Date.now(),
+        subject: c.subject,
+        type: 'Cours à revoir',
+        title: `Revoir : ${c.title}`,
+        duration: 15,
+        note: c.body,
+        link: c.link,
+        done: false
+      });
+      state.activeTaskId = state.tasks[0].id;
+      saveState();
+      renderAll();
+      showToast('Envoyé en mission !');
+    }
+
+    function renderRewards() {
+      const container = document.getElementById('rewardsContainer');
+      container.innerHTML = REWARDS.map(r => {
+        const unlocked = state.xp >= r.xp;
+        return `
+          <div class="reward ${unlocked ? 'unlocked' : ''}">
+            <div>
+              <div style="font-weight:800;font-size:14px;">${unlocked ? '🏆' : '🔒'} ${escapeHtml(r.title)}</div>
+              <div class="muted">${escapeHtml(r.desc)}</div>
+            </div>
+            <span class="xp-pill">${r.xp} XP</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function importPronote() {
+      const raw = document.getElementById('pronoteInput').value.trim();
+      if (!raw) return;
+      const lines = raw.split('
+').map(l => l.trim()).filter(Boolean);
+      let added = 0;
+      lines.forEach(line => {
+        const parts = line.split(':');
+        const subject = parts.length > 1 ? parts[0].trim() : 'Devoir';
+        const title = parts.length > 1 ? parts.slice(1).join(':').trim() : line;
+        state.tasks.push({
+          id: 't' + Date.now() + Math.floor(Math.random() * 1000),
+          subject,
+          type: 'Devoir',
+          title,
+          duration: 20,
+          note: '',
+          link: '',
+          done: false
+        });
+        added++;
+      });
+      document.getElementById('pronoteInput').value = '';
+      saveState();
+      renderAll();
+      showToast(`${added} mission(s) ajoutée(s) !`);
+    }
+
+    function addManualTask() {
+      const title = document.getElementById('newTaskTitle').value.trim();
+      if (!title) { showToast('Ajoute un titre'); return; }
+      const subject = document.getElementById('newTaskSubject').value.trim() || 'Autre';
+      const type = document.getElementById('newTaskType').value;
+      const duration = parseInt(document.getElementById('newTaskDuration').value, 10) || 20;
+      const note = document.getElementById('newTaskNote').value.trim();
+      const link = document.getElementById('newTaskLink').value.trim();
+      const newTask = { id: 't' + Date.now(), subject, type, title, duration, note, link, done: false };
+      state.tasks.unshift(newTask);
+      state.activeTaskId = newTask.id;
+      document.getElementById('newTaskTitle').value = '';
+      document.getElementById('newTaskNote').value = '';
+      document.getElementById('newTaskLink').value = '';
+      saveState();
+      renderAll();
+      showToast('Mission ajoutée !');
+    }
+
+    /* Timer */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+      const pct = timerTotal > 0 ? (timerSeconds / timerTotal) * 100 : 0;
+      document.getElementById('timerFill').style.width = `${pct}%`;
+    }
+
+    function setTimerPreset(min, btn) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timerToggleBtn').textContent = '▶ Lancer';
+      timerTotal = min * 60;
+      timerSeconds = timerTotal;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '▶ Reprendre';
+        return;
+      }
+      btn.textContent = '⏸ Pause';
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '▶ Lancer';
+          playChime();
+          state.xp += 10;
+          saveState();
+          renderHeader();
+          renderRewards();
+          showToast('Bloc fini ! +10 XP');
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = timerTotal;
+      document.getElementById('timerToggleBtn').textContent = '▶ Lancer';
+      updateTimerUI();
+    }
+
+    /* Navigation */
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(`tab-${name}`).classList.add('active');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (name === 'now') renderNow();
+      if (name === 'list') renderTaskList();
+      if (name === 'courses') renderCourses();
+      if (name === 'stand') renderRewards();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      })[m]);
+    }
+    function escapeAttr(str) { return escapeHtml(str); }
+
+    function renderAll() {
+      renderHeader();
+      renderNow();
+      renderTaskList();
+      renderCourses();
+      renderRewards();
+    }
+
+    renderAll();
+    updateTimerUI();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
